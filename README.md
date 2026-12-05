@@ -56,7 +56,7 @@ RedPath turns a synthetic Active Directory trust map into a visual case file: we
 | **Attack-path explorer** | Weighted synthetic Active Directory relationships, shortest paths, chokepoints, and observed versus inferred edges. |
 | **Detection coverage** | Expected behaviors mapped to ATT&CK techniques, purple-team evidence, coverage by tactic, and gap verdicts. |
 | **Findings dossier** | Asset-level severity, CVSS, technique mapping, supporting evidence, and a concrete remediation action. |
-| **Safe scenario library** | Four individually detailed playbooks with expected techniques, dry-run recon plans, and evidence-backed risk summaries. |
+| **Safe scenario library** | Four individually detailed playbooks with expected techniques, non-executable review plans, and evidence-backed risk summaries. |
 | **Case-file report** | A structured, print-ready briefing surface that can be saved as a PDF from a browser without an external reporting service. |
 
 ## Quickstart
@@ -110,7 +110,9 @@ The console is available at [http://localhost:5173](http://localhost:5173); API 
 
 ## Expert evaluation
 
-Reproduce the repository quality gates using `./ci/quality-gate.sh` and review the commit-specific evidence described in [CI setup](docs/ci-setup.md). The seeded dashboard is illustrative; detection coverage is not a measured production detection rate, and fixture CVSS values are not independently validated vulnerability assessments. The legacy coverage report matches alert text and evidence hints; a match alone is not proof that a detection rule has been validated against a controlled event.
+Reproduce the repository quality gates using `./ci/quality-gate.sh` and review the commit-specific evidence described in [CI setup](docs/ci-setup.md). The seeded dashboard is illustrative; detection coverage is not a measured production detection rate, and fixture CVSS values are not independently validated vulnerability assessments. The legacy coverage report matches alert text and evidence hints; a match alone is not proof that a detection rule has been validated against a controlled event. Repeated technique IDs contribute once to coverage, and repeated matching alert IDs contribute once per technique to the evidence count. Anonymous alerts are not presumed identical.
+
+The legacy `/api/v1/graph/analyze` endpoint accepts a simple directed graph (up to 500 nodes and 5,000 edges). Duplicate node identifiers, undeclared endpoints, non-finite or non-positive weights, and parallel relationships are rejected rather than silently collapsed. These are defensive input limits, not measured capacity claims. The richer analysis API is separate and unchanged.
 
 ## Contributing
 
