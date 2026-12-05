@@ -14,8 +14,6 @@
 
 <p align="center">
   <a href="https://redpath-sec.vercel.app"><img src="https://img.shields.io/badge/demo-live%20on%20Vercel-22c55e.svg" alt="Live demo on Vercel" /></a>
-  <a href="frontend/DEPLOYMENT.md"><img src="https://img.shields.io/badge/build-production%20verified-2563eb.svg" alt="Production build verified" /></a>
-  <a href="frontend/DEPLOYMENT.md"><img src="https://img.shields.io/badge/tests-3%20passing%20locally-22c55e.svg" alt="Three frontend tests passing locally" /></a>
   <a href="backend/requirements.txt"><img src="https://img.shields.io/badge/python-3.11%2B-3776ab.svg" alt="Python 3.11 or later" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f59e0b.svg" alt="MIT License" /></a>
 </p>
@@ -75,7 +73,7 @@ Open [http://localhost:5173](http://localhost:5173). The frontend renders the sy
 
 ## Demo mode and safety
 
-The default dataset models six fictional assets, five evidence-backed findings, three weighted paths, ATT&CK tactic coverage, and four safe scenario playbooks. It is intentionally a **synthetic, dry-run learning and evaluation environment**.
+The default dataset models seven fictional graph nodes, five evidence-backed findings, three weighted paths, ATT&CK tactic coverage, and four safe scenario playbooks. It is intentionally a **synthetic, dry-run learning and evaluation environment**.
 
 | Synthetic scenario | Expected techniques | Coverage verdict |
 | --- | --- | --- |
@@ -90,7 +88,7 @@ The default dataset models six fictional assets, five evidence-backed findings, 
 
 ![RedPath architecture: synthetic AD lab data flows through exposure reasoning into weighted attack paths, ATT&CK coverage, evidence-backed findings, and the decision console.](assets/redpath-architecture.png)
 
-The browser-first console uses pre-seeded TypeScript data to stay immediately explorable. The repository also includes a FastAPI backend for authorized lab workflows, audit-oriented services, and Docker Compose guidance; the live demo remains useful without those services.
+The browser-first console uses pre-seeded TypeScript data to stay immediately explorable. The repository also includes a FastAPI backend for authenticated, authorized lab workflows, tenant-scoped analysis, audit-oriented services, and Docker Compose guidance; the public seeded demo is not proof of a live directory or SIEM connection.
 
 ## Screenshots
 
@@ -109,6 +107,10 @@ docker compose --profile demo up --build
 ```
 
 The console is available at [http://localhost:5173](http://localhost:5173); API documentation is available at [http://localhost:8000/docs](http://localhost:8000/docs). Read the [safe demo deployment guide](docs/demo-deployment.md) before deploying the profile to Render or Fly.io.
+
+## Expert evaluation
+
+Reproduce the repository quality gates using `./ci/quality-gate.sh` and review the commit-specific evidence described in [CI setup](docs/ci-setup.md). The seeded dashboard is illustrative; detection coverage is not a measured production detection rate, and fixture CVSS values are not independently validated vulnerability assessments. The legacy coverage report matches alert text and evidence hints; a match alone is not proof that a detection rule has been validated against a controlled event.
 
 ## Contributing
 
