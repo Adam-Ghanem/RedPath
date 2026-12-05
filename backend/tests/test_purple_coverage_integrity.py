@@ -35,3 +35,19 @@ def test_empty_internal_analysis_is_not_reported_as_covered() -> None:
     assert report.coverage_percent == 0.0
     assert report.observations == []
     assert report.gaps == []
+
+
+def test_replayed_alert_identifier_is_counted_only_once() -> None:
+    alert = WazuhAlert(id="alert-1", rule={"description": "T1558.003 observed"})
+    report = build_detection_gap_report(["T1558.003"], [alert, alert.model_copy()])
+    observation = report.observations[0]
+    assert observation.evidence_count == 1
+    assert observation.alert_ids == ["alert-1"]
+    assert report.coverage_percent == 100.0
+
+
+def test_anonymous_alerts_are_not_assumed_identical() -> None:
+    alert = WazuhAlert(rule={"description": "T1558.003 observed"})
+    report = build_detection_gap_report(["T1558.003"], [alert, alert.model_copy()])
+    assert report.observations[0].evidence_count == 2
+    assert report.observations[0].alert_ids == []
