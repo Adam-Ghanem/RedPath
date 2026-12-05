@@ -20,10 +20,15 @@ def build_detection_gap_report(expected_ids: list[str], alerts: list[WazuhAlert]
     for technique_id in dict.fromkeys(expected_ids):
         technique = get_technique(technique_id)
         matching_alerts: list[WazuhAlert] = []
+        seen_alert_ids: set[str] = set()
         technique_pattern = re.compile(rf"(?<![\w.]){re.escape(technique_id.lower())}(?!\w|\.\d)")
         for alert in alerts:
             text = _alert_text(alert)
             if technique_pattern.search(text) or any(hint.lower() in text for hint in technique.evidence_hints):
+                if alert.id:
+                    if alert.id in seen_alert_ids:
+                        continue
+                    seen_alert_ids.add(alert.id)
                 matching_alerts.append(alert)
         detected = bool(matching_alerts)
         recommendation = ""
