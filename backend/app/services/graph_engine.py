@@ -2,9 +2,8 @@ from __future__ import annotations
 
 import math
 
-from app.schemas.contracts import AttackEdge, AttackPath, GraphRequest, GraphResult
 import networkx as nx
-
+from app.schemas.contracts import AttackEdge, AttackPath, GraphRequest, GraphResult
 
 # Bound exact weighted centrality work on the legacy analysis endpoint.
 MAX_GRAPH_NODES = 500
@@ -34,9 +33,9 @@ def _validate_graph(request: GraphRequest) -> None:
 def analyze_attack_graph(request: GraphRequest) -> GraphResult:
     _validate_graph(request)
     graph = nx.DiGraph()
-    for node in request.nodes:
+    for node in sorted(request.nodes, key=lambda node: node.id):
         graph.add_node(node.id, **node.model_dump())
-    for edge in request.edges:
+    for edge in sorted(request.edges, key=lambda edge: (edge.source, edge.target)):
         graph.add_edge(edge.source, edge.target, weight=edge.weight, payload=edge.model_dump())
 
     paths: list[AttackPath] = []
@@ -61,7 +60,7 @@ def analyze_attack_graph(request: GraphRequest) -> GraphResult:
             "centrality": round(score, 4),
             "kind": graph.nodes[node_id].get("kind", "unknown"),
         }
-        for node_id, score in sorted(centrality.items(), key=lambda item: item[1], reverse=True)
+        for node_id, score in sorted(centrality.items(), key=lambda item: (-item[1], item[0]))
         if score > 0
     ]
     return GraphResult(paths=paths, chokepoints=chokepoints)
