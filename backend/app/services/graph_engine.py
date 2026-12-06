@@ -2,9 +2,8 @@ from __future__ import annotations
 
 import math
 
-import networkx as nx
-
 from app.schemas.contracts import AttackEdge, AttackPath, GraphRequest, GraphResult
+import networkx as nx
 
 
 # Bound exact weighted centrality work on the legacy analysis endpoint.
@@ -39,7 +38,6 @@ def analyze_attack_graph(request: GraphRequest) -> GraphResult:
         graph.add_node(node.id, **node.model_dump())
     for edge in request.edges:
         graph.add_edge(edge.source, edge.target, weight=edge.weight, payload=edge.model_dump())
-
 
     paths: list[AttackPath] = []
     try:
