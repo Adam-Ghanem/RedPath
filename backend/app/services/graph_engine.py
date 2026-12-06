@@ -3,6 +3,7 @@ from __future__ import annotations
 import math
 
 import networkx as nx
+
 from app.schemas.contracts import AttackEdge, AttackPath, GraphRequest, GraphResult
 
 # Bound exact weighted centrality work on the legacy analysis endpoint.
