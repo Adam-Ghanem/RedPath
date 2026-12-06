@@ -24,6 +24,14 @@ This ledger tracks verified changes, not percentage estimates. All work remains 
 - `6630f9eb59529e041c96892106d246a0e3854a48` and `0d750499211ed412a2dde5d95d2ac56ab3dd9a1c`: normalized import grouping in legacy graph service and regression tests to match the repository's existing style. Ruff revalidation pending.
 - Full local clone failed due to DNS resolution; no local test/build pass claimed. Inspect the CI run on the latest PR head rather than reusing the baseline result.
 
+## 2026-12-06 — deterministic graph increment
+
+- Exact baseline `010d7e1f34d913904c9fa4f6d81090b590865c22`, PR run 47652261476: Python 3.12 reported 206 passing tests; migration/documentation job passed. Both backend quality jobs still failed on Ruff I001; frontend quality and dependency review remained failed.
+- `c4b39dae89a132c3322cb299b69f49d76c23c28d`: canonical node/edge insertion order and explicit centrality tie ordering by node ID in legacy graph analysis. Equal-cost paths retain a single representative, not a claim of uniqueness.
+- `6a92de428b8776bb3d3eb90a59e8f6b29772cd01`: regression tests for input permutations, unreachable reverse direction, and zero-cost identity paths.
+- `cfa605c1b9a7f0311882a80ce34616ec50543cef`: import grouping aligned with existing service conventions; test import group aligned with existing test conventions. New Ruff result pending.
+- Local DNS failure reproduced for GitHub and npm registry. No local repository tests or npm lockfile regeneration claimed. Security gates remain intact.
+
 ## Next tasks
 
 1. Inspect exact-head Python 3.11/3.12, Ruff and documentation jobs; fix any remaining errors.
