@@ -1,7 +1,6 @@
-import pytest
-
 from app.schemas.contracts import AttackEdge, AttackNode, GraphRequest
 from app.services.graph_engine import MAX_GRAPH_NODES, analyze_attack_graph
+import pytest
 
 
 def graph_request() -> GraphRequest:
