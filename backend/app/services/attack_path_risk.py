@@ -37,7 +37,7 @@ _SAFE_REFERENCE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$")
 
 def _path_id(tenant_id: str, nodes: Iterable[str]) -> str:
     canonical = f"{tenant_id}|{'->'.join(nodes)}"
-    return f"path-{sha256(canonical.encode("utf-8")).hexdigest()[:12]}"
+    return f"path-{sha256(canonical.encode('utf-8')).hexdigest()[:12]}"
 
 
 def _analysis_id(tenant_id: str, graph_fingerprint: str, request: AttackPathAnalysisRequest) -> str:
@@ -45,7 +45,7 @@ def _analysis_id(tenant_id: str, graph_fingerprint: str, request: AttackPathAnal
         f"{tenant_id}|{graph_fingerprint}|{request.max_hops}|{request.max_paths}|"
         f"{request.critical_threshold:.4f}"
     )
-    return f"analysis-{sha256(canonical.encode("utf-8")).hexdigest()[:16]}"
+    return f"analysis-{sha256(canonical.encode('utf-8')).hexdigest()[:16]}"
 
 
 def _graph_fingerprint(request: AttackPathAnalysisRequest) -> str:
