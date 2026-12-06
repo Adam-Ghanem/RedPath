@@ -1,6 +1,6 @@
+import pytest
 from app.schemas.contracts import AttackEdge, AttackNode, GraphRequest
 from app.services.graph_engine import MAX_GRAPH_NODES, analyze_attack_graph
-import pytest
 
 
 def graph_request() -> GraphRequest:
@@ -64,3 +64,39 @@ def test_valid_fixture_preserves_original_result() -> None:
     result = analyze_attack_graph(graph_request())
     assert result.paths[0].nodes == ["a", "b"]
     assert result.paths[0].total_weight == 1.0
+
+
+def test_equal_cost_graph_is_stable_across_input_permutations() -> None:
+    request = GraphRequest(
+        nodes=[AttackNode(id=node_id, label=node_id, kind="asset") for node_id in ("s", "b", "a", "t")],
+        edges=[
+            AttackEdge(source="s", target="b", weight=1),
+            AttackEdge(source="b", target="t", weight=1),
+            AttackEdge(source="s", target="a", weight=1),
+            AttackEdge(source="a", target="t", weight=1),
+        ],
+        source_node="s",
+        target_node="t",
+    )
+    first = analyze_attack_graph(request)
+    reversed_request = request.model_copy(
+        update={"nodes": list(reversed(request.nodes)), "edges": list(reversed(request.edges))}
+    )
+    second = analyze_attack_graph(reversed_request)
+    assert first.model_dump() == second.model_dump()
+    assert first.paths[0].total_weight == 2.0
+
+
+def test_disconnected_direction_has_no_path() -> None:
+    request = graph_request()
+    request.source_node, request.target_node = request.target_node, request.source_node
+    assert analyze_attack_graph(request).paths == []
+
+
+def test_source_equal_to_target_has_zero_cost() -> None:
+    request = graph_request()
+    request.target_node = request.source_node
+    result = analyze_attack_graph(request)
+    assert result.paths[0].nodes == ["a"]
+    assert result.paths[0].edges == []
+    assert result.paths[0].total_weight == 0.0
