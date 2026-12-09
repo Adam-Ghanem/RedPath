@@ -6,7 +6,7 @@ This ledger tracks verified changes, not percentage estimates. All work remains 
 
 | Milestone | State |
 | --- | --- |
-| Core Engine & Accuracy | In progress; CI remediation |
+| Core Engine & Accuracy | Backend gates passed; frontend dependency and repository assurance gates pending |
 | Attack Path Engine V2 | Not yet validated |
 | Detection Engineering V2 | Not yet validated |
 | Data Ingestion Engine | Not yet validated |
@@ -32,9 +32,15 @@ This ledger tracks verified changes, not percentage estimates. All work remains 
 - `cfa605c1b9a7f0311882a80ce34616ec50543cef`: import grouping aligned with existing service conventions; test import group aligned with existing test conventions. New Ruff result pending.
 - Local DNS failure reproduced for GitHub and npm registry. No local repository tests or npm lockfile regeneration claimed. Security gates remain intact.
 
+## 2026-12-09 — backend verification and dependency repair
+
+- Exact commit `58c4105cfe30e5e8c8d0e607cefa17cdcd08dd28`, PR CI run 47694211406: Python 3.11 and 3.12 each passed 209 tests and all backend quality gates, including Ruff and Bandit. Migration/documentation and repository quality jobs passed. Node 22 reported 24 passing tests; frontend audit still failed on both Node versions. Dependency Review reported that repository Dependency Graph must be enabled. Downstream release/container jobs were skipped.
+- `33ed43d60415365e6c2343b7e71ad6047f645b49`: added a review-branch-only workflow to generate a Vite update and compatible audit repair using the npm registry. The workflow uses read-only contents permissions, does not persist checkout credentials, does not force dependency updates or execute install lifecycle scripts, and exports a candidate patch only after audit, tests, lint and build succeed. This does not itself update the tracked dependency lockfile.
+- Local GitHub and npm DNS lookups failed on this date. Candidate execution and current-commit results remain pending.
+
 ## Next tasks
 
-1. Inspect exact-head Python 3.11/3.12, Ruff and documentation jobs; fix any remaining errors.
-2. In an environment with npm registry access, resolve the reported Vite and source-map-js advisories, regenerate the lockfile using npm, and rerun clean install, audit, tests, lint and build. Do not bypass audit gates or fabricate lockfile integrity hashes.
+1. Inspect the dependency repair candidate workflow. Review the generated manifest and lockfile diff before applying it on the review branch; rerun exact-head CI on both Node versions and both Python versions.
+2. If the candidate fails, inspect the logs and resolve remaining advisories without force or bypassing audit gates. Do not fabricate lockfile integrity hashes.
 3. Maintainer: enable Dependency Graph in repository security settings; rerun Dependency Review and downstream assurance checks.
 4. Keep the PR in draft until all mandatory checks pass and input-contract compatibility is reviewed. No merge, deployment or release is authorized by this ledger.
