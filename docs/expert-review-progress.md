@@ -38,6 +38,9 @@ This ledger tracks verified changes, not percentage estimates. All work remains 
 - `33ed43d60415365e6c2343b7e71ad6047f645b49`: added a review-branch-only workflow to generate a Vite update and compatible audit repair using the npm registry. The workflow uses read-only contents permissions, does not persist checkout credentials, does not force dependency updates or execute install lifecycle scripts, and exports a candidate patch only after audit, tests, lint and build succeed. This does not itself update the tracked dependency lockfile.
 - Local GitHub and npm DNS lookups failed on this date. Candidate execution and current-commit results remain pending.
 
+- Candidate run 48322806014: the explicit Vite install completed and npm reported two moderate advisories, but the subsequent audit-fix command crashed in npm (null edgesOut). No verified artifact was generated.
+- `a74373356f0a17bb7338177643ac5aeca571d4dc`: removed the crashing automatic audit-fix step, retaining the explicit Vite update, clean installation, independent production and full high-severity audits, tests, lint and build. The candidate patch is exported for review only after successful validation. Tracked dependency files remain unchanged.
+
 ## Next tasks
 
 1. Inspect the dependency repair candidate workflow. Review the generated manifest and lockfile diff before applying it on the review branch; rerun exact-head CI on both Node versions and both Python versions.
