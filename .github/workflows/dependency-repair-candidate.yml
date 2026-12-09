@@ -26,10 +26,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Resolve reviewed Vite update and compatible audit fixes
-        run: |
-          npm install --package-lock-only --ignore-scripts --save-exact vite@8.4.1
-          npm audit fix --package-lock-only --ignore-scripts --audit-level=high
+      - name: Resolve reviewed Vite update
+        run: npm install --package-lock-only --ignore-scripts --save-exact vite@8.4.1
       - name: Verify candidate installation
         run: npm ci --ignore-scripts
       - name: Audit candidate dependencies
@@ -43,7 +41,11 @@ jobs:
       - name: Build candidate
         run: npm run build
       - name: Export candidate patch
-        run: git diff --binary -- package.json package-lock.json > ../dependency-repair.patch
+        run: |
+          git diff --binary -- package.json package-lock.json > ../dependency-repair.patch
+          test -s ../dependency-repair.patch
+          git diff --stat -- package.json package-lock.json
+          cat ../dependency-repair.patch
       - name: Upload verified candidate for maintainer review
         uses: actions/upload-artifact@v4
         with:
