@@ -56,6 +56,8 @@ This ledger tracks verified changes, not percentage estimates. All work remains 
 
 - Candidate run 48520151594 failed during npm resolution with the internal null edgesOut error. No candidate patch generated. Commit `f6e5fdc1fe1f6221fcd6f143ca1c34ff6f87b7c1` adds a clean dependency installation before resolution; retry run 48520243120 is in progress at observation. Full moderate and production audit gates remain enabled.
 
+- Retry 48520243120 also failed with the npm edgesOut resolver error after a clean install. Commit `b888dec846ea4e45e5a24216ce697e12ce258fb5` tries npm 11 for candidate resolution, retaining independent audits, tests and build. The tracked dependency manifest and lockfile are unchanged; no successful Vitest repair is claimed.
+
 ## Next tasks
 
 1. Inspect the Vitest repair candidate, review its dependency diff and integrate only if the candidate passes; rerun exact-head CI.
