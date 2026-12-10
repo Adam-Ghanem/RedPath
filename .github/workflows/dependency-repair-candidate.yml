@@ -27,7 +27,9 @@ jobs:
         with:
           node-version: "22"
       - name: Resolve compatible Vitest security update
-        run: npm install --package-lock-only --ignore-scripts --save-dev --save-exact 'vitest@^4.1.12'
+        run: |
+          npm ci --ignore-scripts
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact 'vitest@^4.1.12'
       - name: Verify candidate installation
         run: npm ci --ignore-scripts
       - name: Audit candidate dependencies
