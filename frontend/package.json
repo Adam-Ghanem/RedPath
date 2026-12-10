@@ -22,7 +22,7 @@
     "react-dom": "latest",
     "tailwindcss": "latest",
     "typescript": "latest",
-    "vite": "latest"
+    "vite": "8.4.1"
   },
   "devDependencies": {
     "vitest": "^4.1.10"
