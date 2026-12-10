@@ -6,7 +6,7 @@ This ledger tracks verified changes, not percentage estimates. All work remains 
 
 | Milestone | State |
 | --- | --- |
-| Core Engine & Accuracy | Backend gates passed; frontend dependency and repository assurance gates pending |
+| Core Engine & Accuracy | Backend and frontend quality gates passed; moderate dev advisories and repository assurance pending |
 | Attack Path Engine V2 | Not yet validated |
 | Detection Engineering V2 | Not yet validated |
 | Data Ingestion Engine | Not yet validated |
@@ -48,9 +48,15 @@ This ledger tracks verified changes, not percentage estimates. All work remains 
 - `24051d022032432fddab43167ace121069d0a422`: lockfile; `b77683c05a9dc86e98cc62ad6c4ee327fc62d92a`: manifest. Vite 8.2.1 to 8.4.1 and source-map-js 1.2.1 to 1.3.0.
 - Candidate was tested with Node 22; exact-head CI on both supported Node and Python versions remains required. No repository security gate disabled.
 
+## 2026-12-10 — integrated CI verification and dev dependency follow-up
+
+- Exact commit `2ee55b7a4da0e0029188a4da82ac864dfa8b9fd7`, PR run 48498918735: six jobs passed, one failed and three skipped. Both Python versions passed 209 tests, Ruff, Bandit and dependency audit. Both Node versions passed 24 tests, TypeScript, build and production audit (zero findings). Migration/documentation and repository quality passed.
+- Dependency Review failed because repository Dependency Graph is not enabled or supported. The downstream SBOM/release/container checks have not been validated. Maintainer action is required; no bypass was introduced.
+- The previous candidate audit identifies two moderate development dependency findings involving Vitest and its mocker package. Commit `822fc4ed6f0688dc9a95354e21f76485c3e52b32` updates the read-only repair candidate workflow to resolve a compatible Vitest version at or above 4.1.12 within major version 4, pin the resolved version, and require an independent full moderate-severity audit in addition to production audit, tests and build. Candidate generation/verification is pending; no tracked manifest or lockfile change yet.
+
 ## Next tasks
 
-1. Inspect exact-head CI on both Node versions and both Python versions after the integrated dependency repair.
-2. Review the two remaining moderate npm advisories and resolve compatible updates; retain both production and full audit evidence.
+1. Inspect the Vitest repair candidate, review its dependency diff and integrate only if the candidate passes; rerun exact-head CI.
+2. Retain the full audit evidence and inspect any new findings without bypassing gates.
 3. Maintainer: enable Dependency Graph in repository security settings; rerun Dependency Review and downstream assurance checks.
 4. Keep the PR in draft until all mandatory checks pass and input-contract compatibility is reviewed. No merge, deployment or release is authorized by this ledger.
