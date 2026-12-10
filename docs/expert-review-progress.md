@@ -41,9 +41,16 @@ This ledger tracks verified changes, not percentage estimates. All work remains 
 - Candidate run 48322806014: the explicit Vite install completed and npm reported two moderate advisories, but the subsequent audit-fix command crashed in npm (null edgesOut). No verified artifact was generated.
 - `a74373356f0a17bb7338177643ac5aeca571d4dc`: removed the crashing automatic audit-fix step, retaining the explicit Vite update, clean installation, independent production and full high-severity audits, tests, lint and build. The candidate patch is exported for review only after successful validation. Tracked dependency files remain unchanged.
 
+## 2026-12-10 — verified dependency candidate integrated
+
+- Candidate run 48322985980 (job 148370320276) passed clean install, production and full high-severity audit gates, 24 frontend tests, TypeScript and build. Production audit reported zero vulnerabilities; full audit reported two moderate findings, which remain open.
+- Applied the CI-generated patch only after checking every hunk against the current Git blobs, parsing both JSON files, reviewing the changed package set and registry URLs, and checking reconstructed Git blob prefixes against the candidate diff. Committed blobs match the verified reconstructed blobs.
+- `24051d022032432fddab43167ace121069d0a422`: lockfile; `b77683c05a9dc86e98cc62ad6c4ee327fc62d92a`: manifest. Vite 8.2.1 to 8.4.1 and source-map-js 1.2.1 to 1.3.0.
+- Candidate was tested with Node 22; exact-head CI on both supported Node and Python versions remains required. No repository security gate disabled.
+
 ## Next tasks
 
-1. Inspect the dependency repair candidate workflow. Review the generated manifest and lockfile diff before applying it on the review branch; rerun exact-head CI on both Node versions and both Python versions.
-2. If the candidate fails, inspect the logs and resolve remaining advisories without force or bypassing audit gates. Do not fabricate lockfile integrity hashes.
+1. Inspect exact-head CI on both Node versions and both Python versions after the integrated dependency repair.
+2. Review the two remaining moderate npm advisories and resolve compatible updates; retain both production and full audit evidence.
 3. Maintainer: enable Dependency Graph in repository security settings; rerun Dependency Review and downstream assurance checks.
 4. Keep the PR in draft until all mandatory checks pass and input-contract compatibility is reviewed. No merge, deployment or release is authorized by this ledger.
