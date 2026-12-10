@@ -54,6 +54,8 @@ This ledger tracks verified changes, not percentage estimates. All work remains 
 - Dependency Review failed because repository Dependency Graph is not enabled or supported. The downstream SBOM/release/container checks have not been validated. Maintainer action is required; no bypass was introduced.
 - The previous candidate audit identifies two moderate development dependency findings involving Vitest and its mocker package. Commit `822fc4ed6f0688dc9a95354e21f76485c3e52b32` updates the read-only repair candidate workflow to resolve a compatible Vitest version at or above 4.1.12 within major version 4, pin the resolved version, and require an independent full moderate-severity audit in addition to production audit, tests and build. Candidate generation/verification is pending; no tracked manifest or lockfile change yet.
 
+- Candidate run 48520151594 failed during npm resolution with the internal null edgesOut error. No candidate patch generated. Commit `f6e5fdc1fe1f6221fcd6f143ca1c34ff6f87b7c1` adds a clean dependency installation before resolution; retry run 48520243120 is in progress at observation. Full moderate and production audit gates remain enabled.
+
 ## Next tasks
 
 1. Inspect the Vitest repair candidate, review its dependency diff and integrate only if the candidate passes; rerun exact-head CI.
