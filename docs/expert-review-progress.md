@@ -58,9 +58,15 @@ This ledger tracks verified changes, not percentage estimates. All work remains 
 
 - Retry 48520243120 also failed with the npm edgesOut resolver error after a clean install. Commit `b888dec846ea4e45e5a24216ce697e12ce258fb5` tries npm 11 for candidate resolution, retaining independent audits, tests and build. The tracked dependency manifest and lockfile are unchanged; no successful Vitest repair is claimed.
 
+## 2026-12-11 — dependency verification and retention test reliability
+
+- Candidate run 48520394672 passed clean install, full and production audits (zero findings), 24 frontend tests, TypeScript and build. Commit `4f094721c1694f99aaac02807b50cc51e5944028` applied the manifest and lockfile atomically; resulting Git blob prefixes match the CI diff.
+- Exact-commit run 48887504052 passed both supported Python and Node quality jobs, migration/documentation, and repository quality. Dependency Review failed because repository Dependency Graph is unavailable; downstream assurance jobs were skipped.
+- Earlier run 48520451161 intermittently failed the retention test after a completed record was removed before polling. Commit `5e0220723ed2fc30a06046bae001b7f89b233330` changes only the synthetic regression fixture: observe each terminal record before submitting the next, drain the single-worker executor before assertions, and check exact retained IDs for both tenants, including a pre-existing second tenant. No runtime behavior or security controls changed. Exact-commit validation remains pending.
+
 ## Next tasks
 
-1. Inspect the Vitest repair candidate, review its dependency diff and integrate only if the candidate passes; rerun exact-head CI.
+1. Verify the retention regression and all quality gates on the latest exact commit.
 2. Retain the full audit evidence and inspect any new findings without bypassing gates.
 3. Maintainer: enable Dependency Graph in repository security settings; rerun Dependency Review and downstream assurance checks.
 4. Keep the PR in draft until all mandatory checks pass and input-contract compatibility is reviewed. No merge, deployment or release is authorized by this ledger.
