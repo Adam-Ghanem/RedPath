@@ -188,20 +188,26 @@ def test_retention_is_bounded_per_tenant_and_does_not_cross_tenants(tmp_path: Pa
         retention_max=2,
     )
     try:
-        tenant_a_jobs = [
-            service.submit("tenant-a", [f"192.168.56.{index}"], "safe", True)
-            for index in (10, 11, 12)
-        ]
-        for job in tenant_a_jobs:
-            wait_for_completion(service, "tenant-a", job.job_id)
         tenant_b_job = service.submit("tenant-b", ["192.168.56.20"], "safe", True)
-        wait_for_completion(service, "tenant-b", tenant_b_job.job_id)
+        assert wait_for_completion(service, "tenant-b", tenant_b_job.job_id).status == "completed"
 
-        assert len(service.list("tenant-a")) == 2
-        assert len(service.list("tenant-b")) == 1
+        tenant_a_ids = []
+        for index in (10, 11, 12):
+            job = service.submit("tenant-a", [f"192.168.56.{index}"], "safe", True)
+            assert wait_for_completion(service, "tenant-a", job.job_id).status == "completed"
+            tenant_a_ids.append(job.job_id)
+
+        # A terminal status is committed before the worker finishes pruning.
+        # Drain the single-worker executor before inspecting retained records.
+        service.executor.submit(lambda: None).result(timeout=3)
+
+        expected_a = set(tenant_a_ids[-2:])
+        expected_b = {tenant_b_job.job_id}
+        assert {job.job_id for job in service.list("tenant-a")} == expected_a
+        assert {job.job_id for job in service.list("tenant-b")} == expected_b
         with session_factory() as session:
-            assert session.query(DiscoveryJob).filter_by(tenant_id="tenant-a").count() == 2
-            assert session.query(DiscoveryJob).filter_by(tenant_id="tenant-b").count() == 1
+            assert {job.id for job in session.query(DiscoveryJob).filter_by(tenant_id="tenant-a")} == expected_a
+            assert {job.id for job in session.query(DiscoveryJob).filter_by(tenant_id="tenant-b")} == expected_b
     finally:
         service.shutdown()
 

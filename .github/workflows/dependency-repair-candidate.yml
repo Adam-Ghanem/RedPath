@@ -1,0 +1,60 @@
+name: Frontend dependency repair candidate
+
+on:
+  push:
+    branches:
+      - upgrade/expert-review-foundation
+    paths:
+      - .github/workflows/dependency-repair-candidate.yml
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Check out review branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Resolve compatible Vitest security update
+        run: |
+          npm exec --yes --ignore-scripts --package=npm@11 -- npm --version
+          npm exec --yes --ignore-scripts --package=npm@11 -- npm install --package-lock-only --ignore-scripts --save-dev --save-exact 'vitest@^4.1.12'
+      - name: Verify candidate installation
+        run: npm ci --ignore-scripts
+      - name: Audit candidate dependencies
+        run: |
+          npm audit --omit=dev --audit-level=high
+          npm audit --audit-level=moderate
+      - name: Run frontend tests
+        run: npm run test -- --run
+      - name: Check TypeScript
+        run: npm run lint
+      - name: Build candidate
+        run: npm run build
+      - name: Export candidate patch
+        run: |
+          git diff --binary -- package.json package-lock.json > ../dependency-repair.patch
+          test -s ../dependency-repair.patch
+          git diff --stat -- package.json package-lock.json
+          cat ../dependency-repair.patch
+      - name: Upload verified candidate for maintainer review
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dependency-repair
+          path: |
+            frontend/package.json
+            frontend/package-lock.json
+            dependency-repair.patch
+          if-no-files-found: error
+          retention-days: 7
