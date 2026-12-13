@@ -147,11 +147,6 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-      - name: Review pull-request dependency changes
-        if: github.event_name == 'pull_request'
-        uses: actions/dependency-review-action@v4
-        with:
-          fail-on-severity: high
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -197,6 +192,13 @@ jobs:
             frontend/npm-audit.json
             sbom-backend.spdx.json
             sbom-frontend.spdx.json
+
+      # Preserve independent audit evidence before the mandatory dependency review.
+      - name: Review pull-request dependency changes
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
 
   release_assurance:
     name: Release assurance and recovery evidence
