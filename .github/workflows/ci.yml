@@ -290,7 +290,7 @@ jobs:
       - name: Build frontend image
         run: docker build --pull --tag redpath-console:${{ github.sha }} --file frontend/Dockerfile.demo ./frontend
       - name: Scan backend image
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: redpath-api:${{ github.sha }}
           format: table
@@ -298,7 +298,7 @@ jobs:
           ignore-unfixed: true
           severity: CRITICAL,HIGH
       - name: Scan frontend image
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: redpath-console:${{ github.sha }}
           format: table
