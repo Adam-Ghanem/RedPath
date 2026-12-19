@@ -83,7 +83,7 @@ def validate_runtime_hardening() -> None:
     )
     require_fragments(
         "frontend/Dockerfile.demo",
-        ("nginxinc/nginx-unprivileged", "EXPOSE 8080", "HEALTHCHECK"),
+        ("FROM ghcr.io/nginx/nginx-unprivileged:", "EXPOSE 8080", "HEALTHCHECK"),
     )
     require_fragments(
         "docker-compose.yml",
